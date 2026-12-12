@@ -50,12 +50,6 @@ export default function TrainingAdminPage() {
           <p className="text-slate-400 font-bold text-[10px] tracking-[0.4em] uppercase mt-2 ml-1">Quản trị tri thức hệ thống gzv</p>
         </div>
         <div className="flex gap-4">
-          {/* NÚT MỚI: CRUD GIAO DIỆN TỔNG */}
-          <Link href="/admin/training/settings">
-            <Button variant="outline" className="h-16 px-8 rounded-[2rem] font-black border-2 border-slate-200 gap-3 hover:bg-slate-100 transition-all">
-              <Settings2 size={20} /> CẤU HÌNH GIAO DIỆN
-            </Button>
-          </Link>
           <Link href="/admin/training/new">
             <Button className="bg-[#ed1c24] hover:bg-[#c91218] h-16 px-10 rounded-[2rem] font-black shadow-2xl shadow-red-500/30 gap-3 text-white transition-all hover:scale-105">
               <Plus size={24} strokeWidth={3} /> TẠO KHÓA HỌC MỚI

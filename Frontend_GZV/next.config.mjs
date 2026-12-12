@@ -28,7 +28,11 @@ const nextConfig = {
     ]
   },
   async redirects() {
-    return []
+    return [
+      // Trang quản trị chạy ở admin.gzv.one (Backend_GZV)
+      { source: "/admin", destination: "https://admin.gzv.one/admin", permanent: false },
+      { source: "/admin/:path*", destination: "https://admin.gzv.one/admin/:path*", permanent: false },
+    ]
   },
   images: {
     unoptimized: true,

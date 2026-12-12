@@ -42,6 +42,7 @@ const adminMenuItems = [
   { title: "Tin liên hệ", href: "/admin/contacts", icon: Mail, roles: ["admin", "editor", "collab"] },
   { title: "Dự án", href: "/admin/projects", icon: FolderOpen, roles: ["admin", "editor", "collab"] },
   { title: "Tin tức", href: "/admin/articles", icon: Share2, roles: ["admin", "editor", "collab"] },
+  { title: "Đào tạo", href: "/admin/training", icon: GraduationCap, roles: ["admin", "editor"] },
   { title: "Media", href: "/admin/images", icon: Image, roles: ["admin", "editor", "collab"] },
   { title: "Tự động hóa", href: "/admin/automation", icon: Workflow, roles: ["admin"] },
   { title: "Người dùng", href: "/admin/users", icon: Users, roles: ["admin"] },

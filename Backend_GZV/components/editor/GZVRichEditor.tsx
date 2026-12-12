@@ -421,7 +421,7 @@ export function GZVRichEditor({
         </div>
       </div>
 
-      <style jsx global>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .gzv-doc-editor p.is-editor-empty:first-child::before {
           content: "${placeholder.replace(/"/g, '\\"')}";
           float: left;
@@ -459,7 +459,7 @@ export function GZVRichEditor({
           max-width: 100%;
           height: auto;
         }
-      `}</style>
+      ` }} />
 
       <MediaPickerDialog
         open={pickerOpen}

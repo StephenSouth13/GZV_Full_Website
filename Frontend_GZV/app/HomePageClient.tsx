@@ -8,6 +8,7 @@ import AboutBoxes from "@/components/sections/home/AboutBoxes"
 import PartnersGrid from "@/components/sections/home/PartnersGrid"
 import GzversGrid from "@/components/sections/home/GzversGrid"
 import NewsGrid from "@/components/sections/home/NewsGrid"
+import WebServiceVideos from "@/components/sections/home/WebServiceVideos"
 import { combineSectionConfig, pickHomeArticles, type TeamData } from "@/lib/home-data"
 
 const HOME_SECTION_KEYS = new Set([
@@ -48,7 +49,13 @@ export default function HomePageClient({
       case "projects":
         return <ProjectsGrid key="projects" initialConfig={combineSectionConfig(sec, blockProps.projects_grid)} initialItems={projects} />
       case "services_three":
-        return <ServicesThree key="services_three" initialConfig={combineSectionConfig(sec, blockProps.services_three)} />
+        return (
+          <>
+            <ServicesThree key="services_three" initialConfig={combineSectionConfig(sec, blockProps.services_three)} />
+            {/* Video demo dịch vụ thật từ webservice.gzv.one */}
+            <WebServiceVideos key="webservice_videos" />
+          </>
+        )
       case "about_boxes":
         return <AboutBoxes key="about_boxes" initialConfig={combineSectionConfig(sec, blockProps.about_boxes)} initialTeam={team} />
       case "partners":

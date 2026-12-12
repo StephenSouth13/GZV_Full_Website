@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { defaultNavigation, getBrandingSettings, getSiteNavigation, type SiteNavItem } from "@/lib/site-content"
 import { watchPublicTables } from "@/lib/public-realtime"
 import { useLanguage } from "@/components/language-provider"
+import { WEBSERVICE_NAV_CHILDREN } from "@/lib/webservice-showcase"
 
 const Header = () => {
   const pathname = usePathname()
@@ -19,6 +20,7 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mounted, setMounted] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [navItems, setNavItems] = useState<SiteNavItem[]>(defaultNavigation)
   const [headerLogo, setHeaderLogo] = useState("/logo.webp")
   const [headerSiteName, setHeaderSiteName] = useState("")
@@ -52,6 +54,27 @@ const Header = () => {
       window.removeEventListener("resize", handleResize)
     }
   }, [])
+
+  useEffect(() => {
+    setOpenMenu(null)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!openMenu) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMenu(null)
+    }
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target?.closest("[data-nav-menu]")) setOpenMenu(null)
+    }
+    window.addEventListener("keydown", onKey)
+    document.addEventListener("click", onClick)
+    return () => {
+      window.removeEventListener("keydown", onKey)
+      document.removeEventListener("click", onClick)
+    }
+  }, [openMenu])
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "auto"
@@ -123,10 +146,26 @@ const Header = () => {
     })
     return visible
       .filter((item) => !item.parent_href)
-      .map((item) => ({
-        item,
-        children: (childMap.get(item.href) || []).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)),
-      }))
+      .map((item) => {
+        const children = (childMap.get(item.href) || []).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+        // "Dịch vụ": luôn có lối tắt tới GZV Web Service (gộp với mục con cấu hình trong admin, không trùng href)
+        if (item.href.split("#")[0] === "/dich-vu") {
+          const norm = (h: string) => h.replace(/\/+$/, "")
+          const existing = new Set(children.map((c) => norm(c.href)))
+          const extras: SiteNavItem[] = WEBSERVICE_NAV_CHILDREN.filter((c) => !existing.has(norm(c.href))).map((c, i) => ({
+            href: c.href,
+            label_vi: c.label_vi,
+            label_en: c.label_en,
+            parent_href: item.href,
+            sort_order: -100 + i,
+            is_visible: true,
+            is_page_enabled: true,
+            is_external: c.href.startsWith("http"),
+          }))
+          return { item, children: [...extras.filter((c) => c.href !== "/dich-vu"), ...children, ...extras.filter((c) => c.href === "/dich-vu")] }
+        }
+        return { item, children }
+      })
       .sort((a, b) => (a.item.sort_order || 0) - (b.item.sort_order || 0))
   }, [navItems])
 
@@ -228,7 +267,12 @@ const Header = () => {
               const linkStyle = !isActive && headerTextColor ? { color: headerTextColor } : undefined
 
               return (
-                <div key={item.href || labelText} className="group/menu relative">
+                <div
+                  key={item.href || labelText}
+                  data-nav-menu
+                  className="group/menu relative"
+                  onMouseLeave={() => hasChildren && openMenu === item.href && setOpenMenu(null)}
+                >
                   {isShop ? (
                     <span className={`${linkClass} cursor-pointer`} style={linkStyle}>
                       {linkContent}
@@ -244,7 +288,25 @@ const Header = () => {
                     </Link>
                   )}
                   {hasChildren && (
-                    <div className={`invisible absolute left-0 top-full w-72 translate-y-3 border p-2 opacity-0 shadow-[0_24px_60px_rgba(15,23,42,0.18)] transition duration-200 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 ${
+                    <button
+                      type="button"
+                      className="absolute right-0 top-1/2 h-8 w-5 -translate-y-1/2 opacity-0 focus:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ed1c24]"
+                      aria-label={(language === "en" ? "Open submenu: " : "Mở menu con: ") + labelText}
+                      aria-haspopup="true"
+                      aria-expanded={openMenu === item.href}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        setOpenMenu(openMenu === item.href ? null : item.href)
+                      }}
+                    />
+                  )}
+                  {hasChildren && (
+                    <div
+                      role="menu"
+                      aria-label={labelText}
+                      className={`absolute left-0 top-full w-72 border p-2 shadow-[0_24px_60px_rgba(15,23,42,0.18)] transition duration-200 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 ${
+                      openMenu === item.href ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
+                    } ${
                       isDark ? "border-white/10 bg-[#080808]" : "border-slate-200 bg-white"
                     }`}>
                       {children.map((child) => {
@@ -263,7 +325,10 @@ const Header = () => {
                           <Link
                             key={child.href || childLabel}
                             href={child.href || "#"}
+                            role="menuitem"
                             target={child.is_external ? "_blank" : undefined}
+                            rel={child.is_external ? "noopener" : undefined}
+                            onClick={() => setOpenMenu(null)}
                             className={childClass}
                           >
                             {childLabel}
