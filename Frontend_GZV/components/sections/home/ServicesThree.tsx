@@ -92,7 +92,7 @@ export default function ServicesThree({
                   <span className="text-5xl font-black text-slate-200 dark:text-white/10">0{index + 1}</span>
                 </div>
                 <h3 className="text-2xl font-black uppercase text-slate-950 dark:text-white">{item.title}</h3>
-                <p className="mt-4 text-sm font-semibold leading-7 text-slate-600 dark:text-slate-300">{item.description || item.text || fallbackDescription(item.title)}</p>
+                <p className="mt-4 text-sm font-semibold leading-7 text-slate-600 dark:text-slate-300">{String(item.description || item.text || "").trim() || fallbackDescription(item.title)}</p>
               </article>
             )
           })}
