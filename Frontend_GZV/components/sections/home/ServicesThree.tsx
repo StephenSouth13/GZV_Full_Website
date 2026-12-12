@@ -17,6 +17,13 @@ const iconMap: Record<string, any> = {
   trend: TrendingUp,
 }
 
+// Mô tả dự phòng khi mục dịch vụ trong Admin chưa nhập mô tả
+const FALLBACK_DESCRIPTIONS: { match: RegExp; text: string }[] = [
+  { match: /event|sự kiện|su kien/i, text: "Tổ chức sự kiện, workshop và talkshow kết nối cộng đồng GenZ với doanh nghiệp, từ ý tưởng đến vận hành." },
+  { match: /educ|edic|đào tạo|dao tao|giáo dục/i, text: "Chương trình đào tạo kỹ năng, hướng nghiệp và khóa học thực chiến cho sinh viên & người đi làm." },
+]
+const fallbackDescription = (title?: string) => FALLBACK_DESCRIPTIONS.find((f) => f.match.test(title || ""))?.text || ""
+
 export interface ServicesThreeProps {
   title?: string
   subtitle?: string
@@ -85,7 +92,7 @@ export default function ServicesThree({
                   <span className="text-5xl font-black text-slate-200 dark:text-white/10">0{index + 1}</span>
                 </div>
                 <h3 className="text-2xl font-black uppercase text-slate-950 dark:text-white">{item.title}</h3>
-                <p className="mt-4 text-sm font-semibold leading-7 text-slate-600 dark:text-slate-300">{item.description || item.text}</p>
+                <p className="mt-4 text-sm font-semibold leading-7 text-slate-600 dark:text-slate-300">{item.description || item.text || fallbackDescription(item.title)}</p>
               </article>
             )
           })}

@@ -162,7 +162,8 @@ const Header = () => {
             is_page_enabled: true,
             is_external: c.href.startsWith("http"),
           }))
-          return { item, children: [...extras.filter((c) => c.href !== "/dich-vu"), ...children, ...extras.filter((c) => c.href === "/dich-vu")] }
+          // Dịch vụ cốt lõi (Marketing, Sales...) cấu hình trong admin lên trước, lối tắt GZV Web Service xuống dưới
+          return { item, children: [...children, ...extras.filter((c) => c.href !== "/dich-vu"), ...extras.filter((c) => c.href === "/dich-vu")] }
         }
         return { item, children }
       })

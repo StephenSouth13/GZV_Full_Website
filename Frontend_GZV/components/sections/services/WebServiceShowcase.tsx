@@ -9,7 +9,8 @@ import { INDUSTRY_SHOTS, WEBSERVICE_CAPABILITIES, WEBSERVICE_PLANS, WEBSERVICE_U
 const ICONS: Record<string, any> = { website: LayoutTemplate, editor: ScanSearch, ops: Boxes, edu: GraduationCap, ai: Bot }
 
 // Khối giới thiệu GZV Web Service trên /dich-vu: năng lực, ảnh website thật, video demo, bảng giá thật, CTA.
-export default function WebServiceShowcase() {
+// part="intro": chỉ tiêu đề "Dịch vụ cốt lõi" (đặt trên đầu /dich-vu); part="platform": khối nền tảng (đặt dưới các dịch vụ)
+export default function WebServiceShowcase({ part = "all" }: { part?: "all" | "intro" | "platform" } = {}) {
   const { language } = useLanguage()
   const l = language === "en" ? "en" : "vi"
   const t =
@@ -29,7 +30,7 @@ export default function WebServiceShowcase() {
           priceCta: "Full pricing & modules",
           popular: "Popular",
           pillars: "GZV core services",
-          pillarsSub: "Beyond the platform, GZV delivers Marketing, Sales and Digital Transformation consulting & training.",
+          pillarsSub: "Marketing, Sales, Digital Transformation, Education and Events — hands-on consulting & delivery. The GZV Web Service platform is further below.",
           contact: "Talk to GZV",
         }
       : {
@@ -47,12 +48,29 @@ export default function WebServiceShowcase() {
           priceCta: "Bảng giá đầy đủ & module",
           popular: "Phổ biến",
           pillars: "Dịch vụ cốt lõi của GZV",
-          pillarsSub: "Bên cạnh nền tảng, GZV tư vấn & đào tạo thực chiến Marketing, Sales và Chuyển đổi số.",
+          pillarsSub: "Marketing, Sales, Chuyển đổi số, Đào tạo và Sự kiện — tư vấn & triển khai thực chiến. Nền tảng GZV Web Service ở phần bên dưới.",
           contact: "Liên hệ GZV",
         }
 
+  const pillarsIntro = (
+    <section className="bg-white pt-16 text-slate-950 dark:bg-slate-950 dark:text-white lg:pt-24">
+      <div className="container flex flex-col gap-4 px-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-3xl">
+          <h2 className="text-3xl font-black uppercase sm:text-4xl">{t.pillars}</h2>
+          <p className="mt-3 text-sm font-semibold leading-7 text-slate-600 dark:text-slate-300">{t.pillarsSub}</p>
+        </div>
+        <Link href="/lien-he" className="inline-flex h-12 shrink-0 items-center gap-2 border border-slate-300 px-5 text-xs font-black uppercase transition hover:border-[#ed1c24] hover:text-[#ed1c24] dark:border-white/20">
+          {t.contact} <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </section>
+  )
+
+  if (part === "intro") return pillarsIntro
+
   return (
     <>
+      {part === "all" && pillarsIntro}
       <section id="gzv-web-service" className="relative overflow-hidden bg-white py-16 text-slate-950 dark:bg-slate-950 dark:text-white lg:py-24">
         <div className="container grid min-w-0 gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
           <div className="min-w-0">
@@ -149,18 +167,6 @@ export default function WebServiceShowcase() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="bg-white pt-16 text-slate-950 dark:bg-slate-950 dark:text-white lg:pt-24">
-        <div className="container flex flex-col gap-4 px-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <h3 className="text-3xl font-black uppercase sm:text-4xl">{t.pillars}</h3>
-            <p className="mt-3 text-sm font-semibold leading-7 text-slate-600 dark:text-slate-300">{t.pillarsSub}</p>
-          </div>
-          <Link href="/lien-he" className="inline-flex h-12 shrink-0 items-center gap-2 border border-slate-300 px-5 text-xs font-black uppercase transition hover:border-[#ed1c24] hover:text-[#ed1c24] dark:border-white/20">
-            {t.contact} <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
     </>

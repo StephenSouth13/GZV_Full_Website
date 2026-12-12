@@ -8,7 +8,7 @@ import { SHOWCASE_VIDEOS, WEBSERVICE_PLANS, WEBSERVICE_URL } from "@/lib/webserv
 export const dynamic = "force-dynamic"
 
 const description =
-  "Dịch vụ GZV: GZV Web Service (website theo ngành, Bộ Quét & Bộ Chỉnh Sửa, CRM/ERP/HRM, Edu LMS, AI Local v2) cùng tư vấn Marketing, Sales và Chuyển đổi số thực chiến."
+  "Dịch vụ GZV: tư vấn & triển khai thực chiến Marketing, Sales, Chuyển đổi số, Đào tạo, Sự kiện — cùng nền tảng GZV Web Service (website theo ngành, CRM/ERP/HRM, Edu LMS, AI)."
 
 export const metadata: Metadata = {
   title: "Dịch vụ | GZV - The Voice of Genzers",
@@ -62,8 +62,10 @@ export default async function ServicesPage() {
         initialGlobalBanner={initialData.initialGlobalBanner}
         initialSyncAllBanners={initialData.initialSyncAllBanners}
       />
-      <WebServiceShowcase />
+      {/* Marketing & các dịch vụ cốt lõi trước, nền tảng GZV Web Service xếp bên dưới */}
+      <WebServiceShowcase part="intro" />
       <BuilderPageGate slug="dich-vu" initialBlocks={initialData.initialBlocks} />
+      <WebServiceShowcase part="platform" />
     </>
   )
 }

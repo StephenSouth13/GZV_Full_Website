@@ -4,7 +4,6 @@ import HeroVideo from "@/components/HeroVideo"
 import AboutGzv from "@/components/sections/home/AboutGzv"
 import ProjectsGrid from "@/components/sections/home/ProjectsGrid"
 import ServicesThree from "@/components/sections/home/ServicesThree"
-import AboutBoxes from "@/components/sections/home/AboutBoxes"
 import PartnersGrid from "@/components/sections/home/PartnersGrid"
 import GzversGrid from "@/components/sections/home/GzversGrid"
 import NewsGrid from "@/components/sections/home/NewsGrid"
@@ -16,7 +15,6 @@ const HOME_SECTION_KEYS = new Set([
   "about_gzv",
   "projects",
   "services_three",
-  "about_boxes",
   "partners",
   "gzvers",
   "news",
@@ -28,7 +26,6 @@ export default function HomePageClient({
   blockProps,
   projects,
   posts,
-  team,
   gzverData,
   partners: initialPartners,
 }: {
@@ -36,7 +33,8 @@ export default function HomePageClient({
   blockProps: Record<string, any>
   projects: any[]
   posts: any[]
-  team: TeamData
+  // Đội ngũ chỉ hiển thị 1 lần qua khối "gzvers" (GzversGrid); khối about_boxes trùng dữ liệu nên bỏ khỏi trang chủ
+  team?: TeamData
   gzverData: { items: any[]; departments: any[] }
   partners: any[]
 }) {
@@ -52,12 +50,10 @@ export default function HomePageClient({
         return (
           <>
             <ServicesThree key="services_three" initialConfig={combineSectionConfig(sec, blockProps.services_three)} />
-            {/* Video demo dịch vụ thật từ webservice.gzv.one */}
+            {/* Dịch vụ Marketing/Sales/Chuyển đổi số/Events/Education trước, nền tảng GZV Web Service xếp ngay bên dưới */}
             <WebServiceVideos key="webservice_videos" />
           </>
         )
-      case "about_boxes":
-        return <AboutBoxes key="about_boxes" initialConfig={combineSectionConfig(sec, blockProps.about_boxes)} initialTeam={team} />
       case "partners":
         return <PartnersGrid key="partners" initialPartners={initialPartners} initialSectionConfig={sec} />
       case "gzvers":
