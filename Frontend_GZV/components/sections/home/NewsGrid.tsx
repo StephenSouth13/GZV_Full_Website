@@ -44,10 +44,8 @@ function formatDate(dateStr?: string) {
   try {
     const d = new Date(dateStr)
     if (isNaN(d.getTime())) return ""
-    const day = String(d.getDate()).padStart(2, "0")
-    const month = String(d.getMonth() + 1).padStart(2, "0")
-    const year = d.getFullYear()
-    return `${day}/${month}/${year}`
+    // Cố định múi giờ VN để HTML server (UTC) và trình duyệt khớp nhau, tránh lỗi hydration #425
+    return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric" }).format(d)
   } catch {
     return ""
   }
